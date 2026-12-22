@@ -1,0 +1,7 @@
+@extends('admin.layout')
+@section('title','Dashboard Produksi')
+@section('content')
+<div class="admin-title"><div><span class="eyebrow">WORKFLOW</span><h1>Dashboard Produksi</h1><p>Antrean pesanan yang sedang diproses, dikerjakan, atau siap dikirim.</p></div></div>
+@forelse($orders as $order)<div class="admin-panel mb-3"><div class="d-flex justify-content-between flex-wrap"><div><b>{{ $order->order_number }}</b> — {{ $order->customer_name }}<div class="text-muted small">{{ $order->customer_phone }} · {{ $order->created_at->format('d/m/Y H:i') }}</div></div><span class="status-pill">{{ $order->status }}</span></div><ul class="mt-3 mb-2">@foreach($order->items as $item)<li><b>{{ $item->product_name }}</b> × {{ $item->quantity }} — {{ collect($item->specifications ?? [])->only(['width_cm','height_cm','material','finishing'])->map(fn($v,$k)=>$k.': '.$v)->implode(' · ') }}</li>@endforeach</ul><div class="d-flex flex-wrap gap-2">@foreach($order->files as $file)<a href="{{ route('admin.orders.files.download',$file) }}">Unduh: {{ $file->original_name }}</a>@endforeach</div><form class="d-flex gap-2 mt-3" method="POST" action="{{ route('admin.orders.status',$order) }}">@csrf @method('PATCH')<select class="form-select form-select-sm" name="status">@foreach($statuses as $status)<option @selected($order->status===$status)>{{ $status }}</option>@endforeach</select><button class="btn btn-sm btn-primary">Update proses</button></form></div>@empty<div class="admin-panel">Belum ada antrean produksi.</div>@endforelse
+{{ $orders->links() }}
+@endsection

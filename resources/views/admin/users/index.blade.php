@@ -1,0 +1,6 @@
+@extends('admin.layout')
+@section('title','Pengguna dan Role')
+@section('content')
+<div class="admin-title"><div><span class="eyebrow">AKSES SISTEM</span><h1>Pengguna & Role</h1><p>Kelola akun staf dan hak akses MDN Printing.</p></div><a class="btn-primary" href="{{ route('admin.users.create') }}">+ Tambah Akun</a></div>
+<div class="admin-panel table-responsive"><table class="table"><thead><tr><th>Nama</th><th>Email</th><th>Telepon</th><th>Role</th><th>Tier Diskon</th><th>Aksi</th></tr></thead><tbody>@forelse($users as $user)<tr><td>{{ $user->name }}</td><td>{{ $user->email }}</td><td>{{ $user->phone }}</td><td>{{ \App\Models\User::ROLES[$user->role ?? 'customer'] ?? 'Customer' }}</td><td>{{ \App\Models\User::CUSTOMER_TIERS[$user->customer_tier ?? 'reguler'] ?? 'Reguler' }}</td><td><a class="btn btn-sm btn-outline-primary" href="{{ route('admin.users.edit',$user) }}">Edit</a> @if(auth()->id()!==$user->id)<form class="d-inline" method="POST" action="{{ route('admin.users.destroy',$user) }}" onsubmit="return confirm('Hapus akun ini?')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Hapus</button></form>@endif</td></tr>@empty<tr><td colspan="6">Belum ada pengguna.</td></tr>@endforelse</tbody></table></div>{{ $users->links() }}
+@endsection

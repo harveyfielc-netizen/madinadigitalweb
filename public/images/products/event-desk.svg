@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" fill="url(#g)"/>
+  <circle cx="275" cy="36" r="52" fill="#a78bfa" opacity="0.16"/>
+  <circle cx="40" cy="212" r="46" fill="#6d28d9" opacity="0.08"/>
+  <rect x="104" y="56" width="128" height="144" rx="12" fill="#a78bfa" opacity=".35" transform="rotate(5 168 128)"/>
+            <rect x="92" y="46" width="128" height="144" rx="12" fill="#fff" stroke="#6d28d9" stroke-width="4"/>
+            <rect x="110" y="66" width="92" height="54" rx="8" fill="#a78bfa" opacity=".85"/>
+            <rect x="110" y="132" width="92" height="10" rx="5" fill="#6d28d9"/>
+            <rect x="110" y="150" width="68" height="8" rx="4" fill="#6d28d9" opacity=".45"/>
+            <g transform="translate(110,168)"><circle cx="6" cy="6" r="5" fill="#06b6d4"/><circle cx="20" cy="6" r="5" fill="#ec4899"/><circle cx="34" cy="6" r="5" fill="#eab308"/><circle cx="48" cy="6" r="5" fill="#111827"/></g>
+  <rect x="14" y="14" rx="8" ry="8" width="128" height="22" fill="#6d28d9" opacity="0.12"/>
+  <text x="24" y="29" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#6d28d9" letter-spacing="0.8">MEDIA PROMOSI</text>
+  <text x="160" y="224" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#1e293b">Event Desk</text>
+</svg>
