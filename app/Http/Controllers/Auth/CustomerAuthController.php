@@ -36,9 +36,10 @@ class CustomerAuthController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+        $user->sendEmailVerificationNotification();
 
-        return redirect()->intended(route('home'))
-            ->with('success', 'Akun berhasil dibuat. Selamat datang, '.$user->name.'!');
+        return redirect()->route('verification.notice')
+            ->with('success', 'Akun berhasil dibuat. Verifikasi email Anda sebelum checkout.');
     }
 
     public function showLogin(): View
@@ -61,7 +62,12 @@ class CustomerAuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(Auth::user()->isStaff() ? route('admin.dashboard') : route('home'));
+        $user = Auth::user();
+        $destination = $user->isStaff()
+            ? route('admin.dashboard')
+            : ($user->hasVerifiedEmail() ? route('home') : route('verification.notice'));
+
+        return redirect()->intended($destination);
     }
 
     public function logout(Request $request): RedirectResponse

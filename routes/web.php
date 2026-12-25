@@ -12,6 +12,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\AccountOrderController;
 use App\Http\Controllers\Auth\CustomerAuthController;
+use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\BankTransferController;
@@ -50,9 +51,14 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/keluar', [CustomerAuthController::class, 'logout'])->name('logout');
+    Route::get('/verifikasi-email', [EmailVerificationController::class, 'notice'])->name('verification.notice');
+    Route::get('/verifikasi-email/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+        ->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
+    Route::post('/verifikasi-email/kirim-ulang', [EmailVerificationController::class, 'send'])
+        ->middleware('throttle:6,1')->name('verification.send');
     // Checkout wajib login.
-    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
-    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/checkout', [CheckoutController::class, 'index'])->middleware('verified')->name('checkout.index');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('verified')->name('checkout.store');
     Route::get('/akun/profil', [ProfileController::class, 'index'])->name('account.profile');
     Route::patch('/akun/profil', [ProfileController::class, 'updateProfile'])->name('account.profile.update');
     Route::post('/akun/alamat', [ProfileController::class, 'storeAddress'])->name('account.addresses.store');
@@ -67,7 +73,7 @@ Route::middleware('auth')->group(function () {
 });
 Route::post('/midtrans/notifikasi', [MidtransController::class, 'notification'])->name('midtrans.notification');
 Route::get('/cek-pesanan', [OrderTrackingController::class, 'index'])->name('orders.track');
-Route::post('/cek-pesanan', [OrderTrackingController::class, 'show'])->name('orders.track.submit');
+Route::post('/cek-pesanan', [OrderTrackingController::class, 'show'])->middleware('throttle:5,1')->name('orders.track.submit');
 Route::get('/kontak', [ContactController::class, 'index'])->name('contact');
 Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store');
 

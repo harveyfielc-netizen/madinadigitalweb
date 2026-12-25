@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'meta_whatsapp' => [
+        'access_token' => env('META_WHATSAPP_ACCESS_TOKEN'),
+        'phone_number_id' => env('META_WHATSAPP_PHONE_NUMBER_ID'),
+        'graph_api_version' => env('META_WHATSAPP_GRAPH_API_VERSION'),
+        'order_update_template' => env('META_WHATSAPP_ORDER_UPDATE_TEMPLATE', 'mdn_order_update'),
+        'template_language' => env('META_WHATSAPP_TEMPLATE_LANGUAGE', 'id'),
+    ],
+
 ];

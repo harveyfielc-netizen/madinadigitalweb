@@ -48,7 +48,7 @@
                 @endif
                 <form action="{{ route('logout') }}" method="POST" class="bc-logout">@csrf<button type="submit">Keluar</button></form>
             @else
-                <a class="bc-signin" href="{{ route('login') }}"><x-icon name="log-in" :size="18" /><span>Sign In</span></a>
+                <a class="bc-signin" href="{{ route('login') }}"><x-icon name="log-in" :size="18" /><span>Masuk</span></a>
             @endauth
             <button class="bc-theme" type="button" aria-label="Ganti tema" onclick="(function(){var d=document.documentElement,dark=d.getAttribute('data-theme')!=='dark';d.setAttribute('data-theme',dark?'dark':'light');d.setAttribute('data-bs-theme',dark?'dark':'light');try{localStorage.setItem('mdn-theme',dark?'dark':'light')}catch(e){}})()"><span class="ico-moon"><x-icon name="moon" :size="24" /></span><span class="ico-sun"><x-icon name="sun" :size="24" /></span></button>
         </div>
@@ -95,8 +95,8 @@
             </div>
             <div>
                 <h4>Cek Status Pesanan</h4>
-                <p>Masukkan kode transaksi untuk melihat status pesanan.</p>
-                <form class="bc-track" action="{{ route('orders.track.submit') }}" method="POST">@csrf<input name="kode" placeholder="Kode transaksi" aria-label="Kode transaksi"><button type="submit" aria-label="Cari pesanan">→</button></form>
+                <p>Masukkan kode transaksi dan email saat checkout untuk melihat status pesanan.</p>
+                <form class="bc-track" action="{{ route('orders.track.submit') }}" method="POST">@csrf<input name="kode" placeholder="Kode transaksi" aria-label="Kode transaksi" required><input type="email" name="email" placeholder="Email checkout" aria-label="Email saat checkout" required><button type="submit" aria-label="Cari pesanan">→</button></form>
             </div>
             <div>
                 <h4>Pengiriman</h4>

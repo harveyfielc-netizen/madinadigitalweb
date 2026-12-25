@@ -12,6 +12,16 @@
    <p class="mb-1">Pengiriman: <b>{{ $order->shipping_courier ?: 'Ekspedisi' }}</b>@if($order->shipping_service) ({{ $order->shipping_service }})@endif @if($order->tracking_number)· Resi: <b class="text-primary">{{ $order->tracking_number }}</b>@endif</p>
   @endif
   @if($order->notes)<p class="muted">Catatan: {{ $order->notes }}</p>@endif
+  @if($order->statusHistories->isNotEmpty())
+   <h2 class="h5 fw-bold mt-4">Perkembangan Pesanan</h2>
+   <ol class="order-timeline">
+    @foreach($order->statusHistories as $history)
+     <li class="{{ $loop->last ? 'is-current' : '' }}"><strong>{{ $history->status }}</strong><time>{{ $history->created_at->format('d/m/Y H:i') }}</time></li>
+    @endforeach
+   </ol>
+  @else
+   <p class="muted small mt-3">Riwayat perubahan status akan tercatat mulai pembaruan berikutnya.</p>
+  @endif
   <hr>
   @foreach($order->items as $item)
    @php $spec = $item->specifications ?? []; @endphp

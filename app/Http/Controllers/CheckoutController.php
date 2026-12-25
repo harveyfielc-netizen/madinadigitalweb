@@ -54,13 +54,14 @@ class CheckoutController extends Controller
         $data = $request->validate([
             'address_id' => ['nullable', 'integer'],
             'customer_name' => ['required', 'string', 'max:120'],
-            'customer_email' => ['required', 'email', 'max:160'],
+            'customer_email' => ['required', 'email', 'max:160', Rule::in([$request->user()->email])],
             'customer_phone' => ['required', 'string', 'max:30'],
             'region_code' => ['required', Rule::in(array_keys(ShippingCalculatorService::REGIONS))],
             'city_name' => ['nullable', 'string', 'max:120'],
             'shipping_address' => ['required', 'string', 'max:1000'],
             'shipping_option' => ['required', 'string', 'max:40'],
             'save_address' => ['nullable', 'boolean'],
+            'whatsapp_notifications_opt_in' => ['nullable', 'boolean'],
             'payment_method' => ['nullable', 'in:transfer_bca,midtrans'],
             'notes' => ['nullable', 'string', 'max:1000'],
             'design_files' => ['nullable', 'array', 'max:10'],
@@ -71,6 +72,8 @@ class CheckoutController extends Controller
                 }
             }],
         ]);
+        $data['customer_email'] = $request->user()->email;
+        $data['whatsapp_notifications_opt_in'] = $request->boolean('whatsapp_notifications_opt_in');
 
         $subtotal = collect($cart)->sum(fn ($item) => $item['subtotal'] ?? ($item['price'] * $item['quantity']));
         $weightGrams = $shipping->cartWeightGrams($cart);
@@ -118,6 +121,7 @@ class CheckoutController extends Controller
                     'shipping_courier' => $pickedShipping['courier'],
                     'shipping_service' => $pickedShipping['service'],
                     'shipping_weight_grams' => $weightGrams,
+                    'whatsapp_notifications_opt_in' => $data['whatsapp_notifications_opt_in'],
                     'payment_method' => $data['payment_method'] ?? 'transfer_bca',
                     'notes' => $data['notes'] ?? null,
                     'order_number' => $orderNumber,

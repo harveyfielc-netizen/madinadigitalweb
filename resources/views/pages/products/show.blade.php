@@ -23,7 +23,7 @@
 @php
     $skus = $opts['skus'];
     $secondaryNames = $opts['secondary_variants'] ?? [];
-    $firstSku = $skus[0];
+    $firstSku = collect($skus)->firstWhere('id', $startingQuote['sku_id'] ?? null) ?? $skus[0];
     $uniqueSpecs = collect($skus)->pluck('spec')->unique()->values()->all();
 @endphp
 <form method="POST" action="{{ route('cart.store', $product) }}" enctype="multipart/form-data" id="price-form">
@@ -42,7 +42,7 @@
     <p class="mb-1">Kategori: <b>{{ $product->category }}</b></p>
     <hr>
     <div class="bc-minilabel">Deskripsi Cetak</div>
-    <div class="bc-desc" id="sku-desc">{{ $firstSku['description'] ?: ($product->description ?: $product->short_description) }}</div>
+    <div class="bc-desc" id="sku-desc">{{ $firstSku['description'] ?? ($product->description ?: $product->short_description) }}</div>
    </div>
 
    <div id="tiers-wrap" class="mt-4">
@@ -58,7 +58,7 @@
      <label for="spec-select">Pilihan Spesifikasi Dasar</label>
      <select class="bc-select" id="spec-select">
       @foreach($uniqueSpecs as $spec)
-       <option value="{{ $spec }}">{{ $spec }}</option>
+       <option value="{{ $spec }}" @selected($spec === ($firstSku['spec'] ?? null))>{{ $spec }}</option>
       @endforeach
      </select>
     </div>
@@ -212,6 +212,7 @@
  const fmt = n => 'Rp ' + Math.ceil(n).toLocaleString('id-ID');
 
  const specSelect = document.getElementById('spec-select');
+ specSelect.value = @json($firstSku['spec'] ?? '');
  const secWrap = document.getElementById('secondary-variants-wrap');
  const finWrap = document.getElementById('finishings-wrap');
  const meteranWrap = document.getElementById('meteran-wrap');
@@ -226,9 +227,9 @@
  const slaWrap = document.getElementById('sla-wrap');
  const slaList = document.getElementById('sla-list');
 
- let selectedSec = {};
+ let selectedSec = @json($firstSku['options'] ?? []);
  let selectedFin = {};
- let selectedSla = '';
+ let selectedSla = @json($startingQuote['sla'] ?? '');
 
  function currentSku() {
   const spec = specSelect.value;

@@ -68,7 +68,7 @@
 @endforeach
 </tbody></table></div>
 <div class="cart-total"><span>Subtotal ({{ number_format(max(0.1, ($totalWeightGrams ?? 0) / 1000), 1, ',', '.') }} kg estimasi berat)</span><strong>Rp {{ number_format($subtotal,0,',','.') }}</strong></div>
-<p class="muted small">Ongkos kirim dihitung otomatis berdasarkan wilayah &amp; kurir pilihan Anda di halaman Checkout.</p>
+<p class="muted small">Pilih wilayah dan kurir di Checkout untuk melihat ongkir. Untuk ekspedisi khusus, admin akan mengonfirmasi ongkir dan total akhir sebelum pembayaran.</p>
 <div class="d-flex justify-content-between flex-wrap gap-2"><a class="btn-outline-dark" href="{{ route('products.index') }}">Tambah Produk</a><a class="btn-primary" href="{{ route('checkout.index') }}">Lanjut Checkout</a></div>
 @endif
 </div></section>

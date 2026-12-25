@@ -41,6 +41,10 @@ class OrderController extends Controller
             return back()->with('error', 'Pesanan belum dibayar dan belum dapat diproses operator.');
         }
 
+        if ($order->status === $data['status']) {
+            return back()->with('success', 'Status pesanan tidak berubah.');
+        }
+
         $order->update(['status' => $data['status']]);
 
         $intro = "Status pesanan Anda telah diperbarui menjadi: {$data['status']}.";
@@ -104,13 +108,23 @@ class OrderController extends Controller
         return back()->with('success', 'Biaya produksi berhasil disimpan.');
     }
 
-    public function updateTracking(Request $request, Order $order): RedirectResponse
+    public function updateTracking(Request $request, Order $order, OrderNotificationService $notifier): RedirectResponse
     {
         $data = $request->validate([
             'shipping_courier' => ['nullable', 'string', 'max:80'],
             'tracking_number' => ['nullable', 'string', 'max:120'],
         ]);
+        $trackingChanged = $order->shipping_courier !== ($data['shipping_courier'] ?? null)
+            || $order->tracking_number !== ($data['tracking_number'] ?? null);
         $order->update($data);
+
+        if ($trackingChanged && ($order->shipping_courier || $order->tracking_number)) {
+            $notifier->send(
+                $order,
+                'Informasi Pengiriman Diperbarui',
+                'Informasi kurir atau nomor resi pesanan Anda telah diperbarui.'
+            );
+        }
 
         return back()->with('success', 'Kurir dan nomor resi berhasil diperbarui.');
     }

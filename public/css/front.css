@@ -62,6 +62,8 @@ a{color:inherit}
 .bc-dots.carousel-indicators{position:absolute;left:0;right:0;bottom:22px;margin:0;z-index:5;display:flex;justify-content:center;gap:10px}
 .bc-dots.carousel-indicators [data-bs-target]{width:10px;height:10px;margin:0;border:0;padding:0;border-radius:999px;background:rgba(255,255,255,.6);opacity:1;transition:.25s}
 .bc-dots.carousel-indicators [data-bs-target].active{width:40px;background:#fff}
+.bc-carousel-toggle{position:absolute;top:16px;right:16px;z-index:6;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(15,23,42,.55);color:#fff;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.bc-carousel-toggle:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 /* ----- Seksi & kartu produk ----- */
 .bc-section{max-width:1360px;margin:48px auto 0;padding:0 40px}
@@ -169,6 +171,12 @@ textarea.bc-input{resize:vertical}
 .bc-breakdown-row{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}
 .bc-breakdown-row.is-total{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-weight:800;color:var(--primary)}
 .bc-mobile-bar{display:none}
+.order-timeline{list-style:none;padding:0 0 0 18px;margin:12px 0 0;border-left:2px solid var(--line)}
+.order-timeline li{position:relative;padding:0 0 16px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;color:var(--muted)}
+.order-timeline li::before{content:"";position:absolute;left:-25px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--muted);border:2px solid var(--surface)}
+.order-timeline li.is-current{color:var(--text)}
+.order-timeline li.is-current::before{background:var(--primary)}
+.order-timeline time{font-size:12px;white-space:nowrap}
 @media(max-width:991px){
   .bc-mobile-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:58px;z-index:90;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px;box-shadow:0 -6px 20px rgba(15,23,42,.08)}
   .bc-qty-step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--field);overflow:hidden}
@@ -190,8 +198,10 @@ textarea.bc-input{resize:vertical}
 .bc-footer-meta p{font-size:13px;margin:0 0 4px;color:rgba(255,255,255,.9)}
 .bc-footer-meta a{color:#fff}
 .bc-track{display:flex;margin-top:10px}
-.bc-track input{min-width:0;flex:1;border:0;padding:10px 12px;border-radius:10px 0 0 10px;font-size:13px;color:#161b26;outline:none}
-.bc-track button{border:0;background:#1d4ed8;color:#fff;padding:0 16px;border-radius:0 10px 10px 0;font-weight:800}
+.bc-track input{min-width:0;flex:1;border:0;padding:10px 12px;border-radius:0;font-size:13px;color:#161b26;outline:none}
+.bc-track input[name="kode"]{border-radius:10px 0 0 10px}
+.bc-track input[name="email"]{border-left:1px solid #e8eaee}
+.bc-track button{border:0;background:#1d4ed8;color:#fff;padding:0 16px;border-radius:0 10px 10px 0;font-weight:800;flex:none}
 .bc-footer-bottom{max-width:1360px;margin:0 auto;padding:16px 40px 22px;display:flex;justify-content:space-between;gap:12px;font-size:11px;border-top:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.85)}
 .bc-footer-bottom a{color:#fff}
 

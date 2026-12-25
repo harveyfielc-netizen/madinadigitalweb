@@ -15,8 +15,14 @@ class OrderTrackingController extends Controller
 
     public function show(Request $request): View
     {
-        $data = $request->validate(['kode' => ['required', 'string', 'max:80']]);
-        $order = Order::with('items')->where('order_number', $data['kode'])->first();
+        $data = $request->validate([
+            'kode' => ['required', 'string', 'max:80'],
+            'email' => ['required', 'email', 'max:160'],
+        ]);
+        $order = Order::with(['items', 'statusHistories'])
+            ->where('order_number', $data['kode'])
+            ->whereRaw('LOWER(customer_email) = ?', [mb_strtolower($data['email'])])
+            ->first();
 
         return view('pages.tracking', compact('order'));
     }

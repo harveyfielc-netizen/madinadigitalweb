@@ -42,8 +42,9 @@
 <h2>Data Penerima &amp; Alamat</h2>
 <label class="form-label">Nama lengkap *</label>
 <input class="form-control" id="chk-name" name="customer_name" value="{{ old('customer_name', $defaultAddress?->recipient_name ?? auth()->user()->name) }}" required>
-<label class="form-label mt-3">Email *</label>
-<input class="form-control" type="email" name="customer_email" value="{{ old('customer_email', auth()->user()->email) }}" required>
+<label class="form-label mt-3" for="checkout-email">Email terverifikasi</label>
+<input class="form-control" type="email" id="checkout-email" value="{{ auth()->user()->email }}" readonly>
+<input type="hidden" name="customer_email" value="{{ auth()->user()->email }}">
 <label class="form-label mt-3">Nomor WhatsApp *</label>
 <input class="form-control" id="chk-phone" name="customer_phone" value="{{ old('customer_phone', $defaultAddress?->phone ?? auth()->user()->phone) }}" required>
 
@@ -67,6 +68,11 @@
 
 <label class="d-flex align-items-center gap-2 mt-2 small" id="save-addr-wrap" style="{{ $addresses->count() ? 'display:none !important' : '' }}">
  <input type="checkbox" name="save_address" value="1" @checked(old('save_address', !$addresses->count()))> Simpan alamat ini ke buku alamat saya
+</label>
+
+<label class="d-flex align-items-start gap-2 mt-3 small">
+ <input type="checkbox" name="whatsapp_notifications_opt_in" value="1" @checked(old('whatsapp_notifications_opt_in'))>
+ <span>Saya setuju menerima pembaruan pesanan ini melalui WhatsApp (opsional). Email tetap digunakan untuk detail pesanan.</span>
 </label>
 
 <label class="form-label mt-3">Pilih Kurir / Layanan Pengiriman * <small class="text-muted">(Estimasi berat: {{ $billableKg }} kg)</small></label>
@@ -115,6 +121,7 @@
 <div class="summary-row"><span>Subtotal produk</span><b>Rp {{ number_format($subtotal,0,',','.') }}</b></div>
 <div class="summary-row"><span>Ongkos kirim (<span id="sum-courier-name">Ambil di Toko</span>)</span><b id="sum-shipping">Rp 0</b></div>
 <div class="summary-row total"><span>Total tagihan</span><b id="sum-grand">Rp {{ number_format($subtotal,0,',','.') }}</b></div>
+<div class="alert alert-info small mt-3 mb-0" id="shipping-total-note" role="status">Pilih layanan pengiriman untuk melihat apakah ongkir langsung terhitung atau perlu konfirmasi admin.</div>
 <p class="muted small mt-3">Batas waktu pembayaran adalah 1×24 jam setelah total tagihan tampil agar pesanan segera masuk antrean produksi.</p>
 </aside></div></section>
 
@@ -130,6 +137,7 @@
  const sumShipping = document.getElementById('sum-shipping');
  const sumGrand = document.getElementById('sum-grand');
  const sumCourier = document.getElementById('sum-courier-name');
+ const shippingNote = document.getElementById('shipping-total-note');
  let pickedCode = @json(old('shipping_option', 'pickup'));
 
  function renderShipping() {
@@ -161,6 +169,10 @@
   sumCourier.textContent = `${opt.courier} (${opt.service})`;
   sumShipping.textContent = opt.auto_pay ? fmt(opt.cost) : 'Konfirmasi Admin';
   sumGrand.textContent = opt.auto_pay ? fmt(subtotal + opt.cost) : fmt(subtotal) + ' + Ongkir';
+  shippingNote.className = `alert small mt-3 mb-0 ${opt.auto_pay ? 'alert-success' : 'alert-warning'}`;
+  shippingNote.textContent = opt.auto_pay
+   ? 'Ongkir sudah dihitung berdasarkan wilayah dan estimasi berat. Total di atas adalah total tagihan pesanan.'
+   : 'Ongkir belum final. Admin akan mengonfirmasi ongkir dan total melalui email; jangan melakukan pembayaran sebelum total akhir diinformasikan.';
  }
 
  document.querySelectorAll('.addr-choice input[type="radio"]').forEach(r => {

@@ -10,7 +10,8 @@ $slides = [
 ];
 @endphp
 <section class="bc-hero">
-    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+    <div id="heroCarousel" class="carousel slide">
+        <button class="bc-carousel-toggle" type="button" id="heroCarouselToggle" aria-label="Jeda slideshow" aria-pressed="false">Jeda</button>
         <div class="bc-dots carousel-indicators">
             @foreach($slides as $i => $s)<button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ $i }}" class="{{ $i === 0 ? 'active' : '' }}" aria-label="Slide {{ $i + 1 }}"></button>@endforeach
         </div>
@@ -45,4 +46,47 @@ $slides = [
 @empty
     <section class="bc-section"><div class="empty-state">Produk akan segera tersedia.</div></section>
 @endforelse
+@push('scripts')
+<script>
+(() => {
+    const carouselElement = document.getElementById('heroCarousel');
+    const toggle = document.getElementById('heroCarouselToggle');
+    if (!carouselElement || !toggle) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const carousel = new bootstrap.Carousel(carouselElement, {
+        interval: reducedMotion.matches ? false : 5000,
+        pause: 'hover',
+        ride: reducedMotion.matches ? false : 'carousel',
+    });
+    let paused = reducedMotion.matches;
+
+    function updateToggle() {
+        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        toggle.setAttribute('aria-label', paused ? 'Lanjutkan slideshow' : 'Jeda slideshow');
+        toggle.textContent = paused ? 'Lanjutkan' : 'Jeda';
+    }
+
+    toggle.addEventListener('click', () => {
+        paused = !paused;
+        if (paused) {
+            carousel.pause();
+        } else {
+            carousel.cycle();
+        }
+        updateToggle();
+    });
+
+    reducedMotion.addEventListener('change', event => {
+        if (event.matches) {
+            paused = true;
+            carousel.pause();
+            updateToggle();
+        }
+    });
+
+    updateToggle();
+})();
+</script>
+@endpush
 @endsection
